@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Data Transmission &amp; Signal Encoding Simulator</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<header>
+  <h1>Interactive Digital Data Transmission &amp; Signal Encoding Simulator</h1>
+  <p>A Visual Simulation of Digital Data Communication</p>
+</header>
+<section>
+  <h2>Sender configuration</h2>
+  <form id="form">
+    <label>Message <input id="message" value="HELLO" maxlength="500" autocomplete="off"></label>
+    <label>Encoding method <select id="method">
+      <option>NRZ-L</option><option>NRZ-I</option><option>Manchester</option>
+      <option>Differential Manchester</option><option>AMI</option><option>Pseudoternary</option>
+    </select></label>
+    <button>Start Simulation</button>
+  </form>
+  <p id="error" class="bad" role="alert"></p>
+</section>
+<div id="results" hidden>
+<section><h2>Sender processing</h2><dl>
+    <dt>Original message</dt><dd id="original"></dd>
+    <dt>UTF-8 binary</dt><dd id="binary"></dd>
+    <dt>Stuffed binary</dt><dd id="stuffed"></dd>
+    <dt>CRC polynomial</dt><dd id="polynomial"></dd>
+    <dt>CRC remainder</dt><dd id="remainder"></dd>
+    <dt>Transmitted codeword</dt><dd id="codeword"></dd>
+</dl></section>
+<section>
+  <h2>Signal waveform</h2>
+  <p id="methodName"></p>
+  <div class="wave"><canvas id="wave" role="img" aria-label="Encoded signal waveform"></canvas></div>
+</section>
+<section><h2>Receiver processing</h2><dl>
+    <dt>Decoded codeword</dt><dd id="decoded"></dd>
+    <dt>CRC verification</dt><dd id="crc"></dd>
+    <dt>Recovered stuffed data</dt><dd id="rstuffed"></dd>
+    <dt>De-stuffed binary</dt><dd id="destuffed"></dd>
+    <dt>Recovered message</dt><dd id="recovered"></dd>
+</dl><p id="status" role="status"></p></section>
+</div>
+</main>
+<!-- Regular scripts, loaded in dependency order. -->
+<script src="js/binary.js"></script>
+<script src="js/bitStuffing.js"></script>
+<script src="js/crc.js"></script>
+<script src="js/encoding.js"></script>
+<script src="js/waveform.js"></script>
+<script src="js/decoding.js"></script>
+<script src="js/main.js"></script>
+<script src="js/launch-check.js"></script>
+</body>
+</html>
